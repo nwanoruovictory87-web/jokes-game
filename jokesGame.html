@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<style>
+    .box-contaner{
+        background-color: orange;
+        height: 500px;
+        width: 300px;
+        margin-top: 70px;
+        border: solid;
+        margin-left: auto;
+        margin-right: auto;
+        border-radius: 10px;
+        text-align: center;
+        box-shadow: 3px 3px 3px black;
+    }
+    .screen-display-question{
+        background-color: rgb(238, 181, 76);
+        width: 270px;
+        height: 150px;
+        margin-left: 10px;
+        margin-right: 10px;
+        margin-top: 20px;
+        text-align: center;
+        border: solid;
+        border-radius: 10px;
+        border-radius: 10px;
+        box-shadow: 3px 2px 3px black;
+    }
+    #screen-display-question{
+        font-size: 20px;
+        margin-top: 30px;
+        margin-bottom: 5px;
+    }
+    #screen-display-question0{
+        font-size: 20px;
+        margin-top: 15px;
+        font-weight: 400;
+        margin-bottom: 5px;
+    }
+    .next{
+        text-align: right;
+        margin-right: 20px;
+    }
+    #next{
+        margin-top: 4px;
+        width: 80px;
+        height: 20px;
+        border: 1px solid;
+        border-radius: 7px;
+        margin-bottom: 20px;
+        box-shadow: 4px 3px 3px black;
+        background-color: green;
+    }
+    .options{
+        width: 200px;
+        height: 32px;
+        border: 2px solid;
+        margin-top: 10px;
+        margin-left: 20px;
+        border-radius: 15px;
+        box-shadow: 4px 4px 3px black;
+        background-color: blue;
+        text-align: center;
+    }
+    .options0{
+        margin: 1px;
+        font-size: 18px;
+        margin-top: 5px;
+    }
+</style>
+<body>
+    <div class="box-contaner">
+        <div class="screen-display-question"><h5 id="screen-display-question">Want to hear some jokes?</h5><h5 id="screen-display-question0"></h5></div>
+        <div class="next"><button id="next">Next</button></div>
+        <div class="options"><h5 id="dad-jokes" class="options0">Dad jokes</h5></div>
+        <div class="options"><h5 id="mom-jokes" class="options0">Mom jokes</h5></div>
+        <div class="options"><h5 id="bar-jokes" class="options0">Bar jokes</h5></div>
+        <div class="options"><h5 id="blond-jokes" class="options0">Blond jokes</h5></div>
+        <div class="options"><h5 id="johnny-jokes" class="options0">Johnny jokes</h5></div>
+    </div>
+</body>
+<script>
+     
+     //api that returns data to where its called
+     function awaitData(search, type){
+     const data=[ 
+          {
+          dadJokes:[
+               [
+               "Why did the scarecrow win an award?",
+               "I told my wife she was drawing her eyebrows too high.",
+               "Why don't scientists trust atoms?",
+               "Why don't eggs tell jokes?",
+               "Why did the tomato turn red?",
+               "What do you call a fake noodle?",
+               "Why did the coffee file a police report?",
+               "Why did the bicycle fall over?",
+               "I'm reading a book about anti-gravity.",
+               "Why did the banana go to the doctor?",
+               "Why did the astronaut break up with his girlfriend?",
+               "What do you call a bear with no socks on?",
+               "Why did the computer go to the doctor?",
+               "Why did the kid bring a ladder to school?",
+               "What do you call a group of cows playing instruments?",
+               "Why did the baker go to the bank?",
+               "Why did the mushroom go to the party?",
+               "Why did the cat join a band?",
+               "Why did the chicken go to the gym?",
+               "What do you call a can opener that doesn't work?",
+               "Why did the orange stop in the middle of the road?",
+               "Why did the rabbit go to the doctor?",
+               "Why did the sun go to the doctor?",
+               "What do you call a fish with a bad memory?",
+               "Why did the elephant quit the circus?",
+               "Why did the turkey join the band?",
+               "What do you call a dog that does magic tricks?",
+               "Why did the cat go to the vet?",
+               "Why did the bird go to the doctor?",
+               "Why did the rabbit go to the hair salon?"
+             ],
+             [
+               "Because he was outstanding in his field!",
+               "She looked surprised.",
+               "Because they make up everything!",
+               "They'd crack each other up!",
+               "Because it saw the salad dressing!",
+               "An impasta!",
+               "Because it got mugged!",
+               "Because it was two-tired!",
+               "It's impossible to put down!",
+               "He wasn't peeling well!",
+               "Because he needed space!",
+               "Barefoot!",
+               "It had a virus!",
+               "He wanted to reach his full potential!",
+               "A moo-sical band!",
+               "He needed dough!",
+               "Because he was a fun-gi!",
+               "Because he wanted to be the purr-cussionist!",
+               "To get some egg-cellent abs!",
+               "A can't opener!",
+               "Because it ran out of juice!",
+               "He had hare-loss!",
+               "It had a flare-up!",
+               "A goldfish!",
+               "Because it was tired of working for peanuts!",
+               "Because he was a drumstick!",
+               "A labracadabrador!",
+               "Because it was feeling purr-fectly fine!",
+               "It had a fowl temper!",
+               "Because it was going to have a hare-cut!"
+             ]
+             ],
+          momJokes:[
+               [
+                    "Why did the mom bring a magnet to the grocery store?",
+                    "Why did the mom put her phone in the freezer?",
+                    "What did the mom say to the pizza delivery guy?",
+                    "Why did the mom go to the doctor?",
+                    "What do you call a mom who doesn't want to do laundry?",
+                    "Why did the mom go to the beauty parlor?",
+                    "What did the mom say to her kid who wouldn't eat veggies?",
+                    "Why did the mom go to the gym?",
+                    "What do you call a mom who loves coffee?",
+                    "Why did the mom go to the library?",
+                    "What did the mom say to her kid who wouldn't go to bed?",
+                    "Why did the mom go to the park?",
+                    "What do you call a mom who loves gardening?",
+                    "Why did the mom go to the store?",
+                    "What did the mom say to her kid who wouldn't share toys?",
+                    "Why did the mom go to the spa?",
+                    "What do you call a mom who loves reading?",
+                    "Why did the mom go to the kitchen?",
+                    "What did the mom say to her kid who wouldn't do homework?",
+                    "Why did the mom go to the museum?",
+                    "What do you call a mom who loves music?",
+                    "Why did the mom go to the hair salon?",
+                    "What did the mom say to her kid who wouldn't clean their room?",
+                    "Why did the mom go to the beach?",
+                    "What do you call a mom who loves sports?",
+                    "Why did the mom go to the zoo?",
+                    "What did the mom say to her kid who wouldn't eat breakfast?",
+                    "Why did the mom go to the theater?",
+                    "What do you call a mom who loves traveling?",
+                    "Why did the mom go to the coffee shop?"
+                  ],
+                  [
+                    "Because she wanted to attract some attention!",
+                    "Because it was a cold call!",
+                    "You're a pizza!",
+                    "Because she was feeling a little drained!",
+                    "A lazy mom!",
+                    "Because she wanted to get a pedi-ture!",
+                    "Eat your veggies, they're good for you!",
+                    "To get some core strength!",
+                    "A coffee mom!",
+                    "To get some book sense!",
+                    "It's time for bed, sweetie!",
+                    "To get some fresh air!",
+                    "A green thumb mom!",
+                    "To get some milk!",
+                    "Sharing is caring!",
+                    "To relax and unwind!",
+                    "A bookworm mom!",
+                    "To whip up some love!",
+                    "Get to work, kiddo!",
+                    "To learn something new!",
+                    "A music mom!",
+                    "To get a hair-raising experience!",
+                    "Clean up your act!",
+                    "To get some sun and fun!",
+                    "A sporty mom!",
+                    "To see the animals!",
+                    "Eat your breakfast, it's the most important meal!",
+                    "To see a show!",
+                    "A globetrotting mom!",
+                    "To get a latte love!"
+                  ]
+               ],
+          barJokes:[
+               [
+               "Why did the bartender quit his job?",
+               "Why did the beer go to therapy?",
+               "What did the bartender say to the peanut?",
+               "Why did the whiskey go to the party?",
+               "What do you call a beer that's not yours?",
+               "Why did the cocktail go to the doctor?",
+               "What did the bartender say to the olive?",
+               "Why did the wine go to the doctor?",
+               "What do you call a bartender who doesn't give you a drink?",
+               "Why did the shot glass go to therapy?",
+               "What did the bartender say to the lime?",
+               "Why did the rum go to the party?",
+               "What do you call a bar that has no beer?",
+               "Why did the gin go to the party?",
+               "What did the bartender say to the customer?",
+               "Why did the cocktail go to the gym?",
+               "What do you call a beer that's been sitting out too long?",
+               "Why did the whiskey go to the spa?",
+               "What did the bartender say to the cherry?",
+               "Why did the tequila go to the party?",
+               "What do you call a bartender who's always making jokes?",
+               "Why did the vodka go to the party?",
+               "What did the bartender say to the glass?",
+               "Why did the beer go to the doctor?",
+               "What do you call a bar that has live music?",
+               "Why did the cocktail go to the beauty parlor?",
+               "What did the bartender say to the ice?",
+               "Why did the rum go to the doctor?",
+               "What do you call a bartender who's also a DJ?",
+               "Why did the gin go to the doctor?"
+               ],
+               [
+               "Because he couldn't handle the pressure!",
+               "Because it was feeling a little flat!",
+               "You're a real nut!",
+               "Because it was a party animal!",
+               "A pint in someone else's hand!",
+               "Because it was feeling shaken!",
+               "You're a real gem!",
+               "Because it was feeling a little corked!",
+               "A tease!",
+               "Because it was feeling a little drained!",
+               "You're a real squeeze!",
+               "Because it was a party spirit!",
+               "A barren bar!",
+               "Because it was a party favor!",
+               "What can I get for you?",
+               "To get a mix-up!",
+               "A stout mistake!",
+               "To get a smooth finish!",
+               "You're a real cherry on top!",
+               "Because it was a party essential!",
+               "A joke-master!",
+               "Because it was a party favorite!",
+               "You're looking glass-full!",
+               "Because it was feeling a little heady!",
+               "A juke joint!",
+               "To get a stir-ring good look!",
+               "You're cool, but you're melting!",
+               "Because it was feeling a little spirits-low!",
+               "A mix-master!",
+               "Because it was feeling a little tonic!"
+               ]
+              ],
+          blondJokes:[ 
+               [
+               "Why did the blonde bring a ladder to the party?",
+               "Why did the blonde go to the doctor?",
+               "What did the blonde say when she ran out of hair dye?",
+               "Why did the blonde go to the beauty parlor?",
+               "What did the blonde say when she got lost in the library?",
+               "Why did the blonde go to the gym?",
+               "What did the blonde say when she couldn't find her phone?",
+               "Why did the blonde go to the hair salon?",
+               "What did the blonde say when she got a flat tire?",
+               "Why did the blonde go to the coffee shop?",
+               "What did the blonde say when she spilled coffee on her shirt?",
+               "Why did the blonde go to the beach?",
+               "What did the blonde say when she saw a banana peel on the floor?",
+               "Why did the blonde go to the store?",
+               "What did the blonde say when she couldn't find her keys?",
+               "Why did the blonde go to the park?",
+               "What did the blonde say when she saw a bird flying?",
+               "Why did the blonde go to the zoo?",
+               "What did the blonde say when she saw a elephant?",
+               "Why did the blonde go to the museum?",
+               "What did the blonde say when she saw a dinosaur fossil?",
+               "Why did the blonde go to the theater?",
+               "What did the blonde say when she saw a play?",
+               "Why did the blonde go to the restaurant?",
+               "What did the blonde say when she saw the menu?",
+               "Why did the blonde go to the hotel?",
+               "What did the blonde say when she saw the room?",
+               "Why did the blonde go to the airport?",
+               "What did the blonde say when she saw the plane?",
+               "Why did the blonde go to the hospital?"
+               ],
+               [
+               "Because she wanted to take her hair to new heights!",
+               "Because she was feeling a little dizzy!",
+               "Oh no, I'm out of blonde!",
+               "To get her hair done!",
+               "Excuse me, have you seen my bookmark?",
+               "To get some core strength!",
+               "I think I left it in my other blonde!",
+               "To get a hair-raising experience!",
+               "I guess I'll just have to flat-line!",
+               "To get a latte help!",
+               "I think I just got a buzz!",
+               "To get some sun and fun!",
+               "I'm going to slip on that!",
+               "To get some new hair products!",
+               "I think I left them in my other blonde!",
+               "To get some fresh air!",
+               "Look, a bird!",
+               "To see the animals!",
+               "That's a big nose!",
+               "To see the exhibits!",
+               "That's a big rock!",
+               "To see a show!",
+               "I love the costumes!",
+               "To get some dinner!",
+               "I can't decide, everything looks so good!",
+               "To get a room with a view!",
+               "I love the decor!",
+               "To catch a flight!",
+               "I'm flying solo!",
+               "To get some stitches!"
+               ]
+               ],
+          johnnyJokes:[
+                    [
+                    "Why did Johnny go to the doctor?",
+                    "Why did Johnny go to the dentist?",
+                    "What did Johnny say when he got lost?",
+                    "Why did Johnny go to the gym?",
+                    "What did Johnny say when he lifted weights?",
+                    "Why did Johnny go to the library?",
+                    "What did Johnny say when he couldn't find a book?",
+                    "Why did Johnny go to the store?",
+                    "What did Johnny say when he bought milk?",
+                    "Why did Johnny go to the park?",
+                    "What did Johnny say when he saw a bird?",
+                    "Why did Johnny go to the zoo?",
+                    "What did Johnny say when he saw a monkey?",
+                    "Why did Johnny go to the beach?",
+                    "What did Johnny say when he saw a wave?",
+                    "Why did Johnny go to the museum?",
+                    "What did Johnny say when he saw a dinosaur fossil?",
+                    "Why did Johnny go to the theater?",
+                    "What did Johnny say when he saw a play?",
+                    "Why did Johnny go to the restaurant?",
+                    "What did Johnny say when he saw the menu?",
+                    "Why did Johnny go to the hotel?",
+                    "What did Johnny say when he saw the room?",
+                    "Why did Johnny go to the airport?",
+                    "What did Johnny say when he saw the plane?",
+                    "Why did Johnny go to the hospital?",
+                    "What did Johnny say when he saw the doctor?",
+                    "Why did Johnny go to the school?",
+                    "What did Johnny say when he saw his teacher?",
+                    "Why did Johnny go to the office?"
+                    ],
+                    [
+                    "Because he was feeling sick!",
+                    "Because he had a toothache!",
+                    "Where's the bathroom?",
+                    "To get some exercise!",
+                    "I can't lift this!",
+                    "To get some books!",
+                    "I can't find it!",
+                    "To get some milk!",
+                    "I need this milk!",
+                    "To play some ball!",
+                    "Look, a bird!",
+                    "To see the animals!",
+                    "Monkey see, monkey do!",
+                    "To get some sun!",
+                    "Whoa, that's big!",
+                    "To see the exhibits!",
+                    "That's a big rock!",
+                    "To see a show!",
+                    "I love the costumes!",
+                    "To get some dinner!",
+                    "I can't decide, everything looks so good!",
+                    "To get a room!",
+                    "I love the decor!",
+                    "To catch a flight!",
+                    "I'm flying today!",
+                    "To get some stitches!",
+                    "Take a deep breath!",
+                    "To learn something!",
+                    "Hi, teacher!",
+                    "To get some work done!"
+                    ]
+               ]
+          }
+     ];
+
+               return new  Promise((resolve, reject)=>{
+                    if(search==='jokes'){
+                         if(type==='dadJokes'){
+                              setTimeout(()=>{
+                                 const dataRecive=data[0].dadJokes;
+                                 resolve(dataRecive);
+                              },4000);
+                         }else if(type==='momJokes'){
+                              setTimeout(()=>{
+                                 const dataRecive=data[0].momJokes;
+                                 resolve(dataRecive);
+                              },4000);
+                         }else if(type==='barJokes'){
+                              setTimeout(()=>{
+                                 const dataRecive=data[0].barJokes;
+                                 resolve(dataRecive);
+                              },4000);
+                         }else if(type==='blondJokes'){
+                              setTimeout(()=>{
+                                 const dataRecive=data[0].blondJokes;
+                                 resolve(dataRecive);
+                              },4000);
+                         }else if(type==='johnnyJokes'){
+                              setTimeout(()=>{
+                                 const dataRecive=data[0].johnnyJokes;
+                                 resolve(dataRecive);
+                              },4000);
+                         };
+                    }else{
+                         setTimeout(()=>{
+                              const dataRecive='Invalid Search corodinate'
+                              reject(dataRecive);
+                           },4000);
+                    }
+                    });
+};
+
+//it returns 2 arrays if succesfull and error if wrong
+// api search calls
+
+const dadJokes='dadJokes';
+const momJokes='momJokes';
+const barJokes='barJokes';
+const blondJokes='blondJokes';
+const johnnyJokes='johnnyJokes'
+
+// main code
+const desplayQ=document.querySelector("#screen-display-question");
+const desplayA=document.querySelector("#screen-display-question0");
+const next=document.querySelector("#next");
+const dadJ=document.querySelector("#dad-jokes");
+const momJ=document.querySelector("#mom-jokes");
+const barJ=document.querySelector("#bar-jokes");
+const blondJ=document.querySelector("#blond-jokes");
+const johnnyJ=document.querySelector("#johnny-jokes");
+let jokesNumbers=0;
+let pass=true;
+
+    dadJ.addEventListener('click',()=>{
+        if(pass){
+        dadJ.style.color='white';
+        momJ.style.color='black';
+        barJ.style.color='black';
+        blondJ.style.color='black';
+        johnnyJ.style.color='black';
+        getJokes(dadJokes);
+        }
+    });
+    momJ.addEventListener('click',()=>{
+        if(pass){
+            momJ.style.color='white';
+            dadJ.style.color='black';
+            barJ.style.color='black';
+            blondJ.style.color='black';
+            johnnyJ.style.color='black';
+            getJokes(momJokes);
+        }
+    });
+    barJ.addEventListener('click',()=>{
+        if(pass){
+            barJ.style.color='white';
+            dadJ.style.color='black';
+            momJ.style.color='black';
+            blondJ.style.color='black';
+            johnnyJ.style.color='black';
+            getJokes(barJokes);
+        }
+    });
+    blondJ.addEventListener('click',()=>{
+        if(pass){
+            blondJ.style.color='white';
+            dadJ.style.color='black';
+            momJ.style.color='black';
+            barJ.style.color='black';
+            johnnyJ.style.color='black';
+            getJokes(blondJokes);
+        }
+    });
+    johnnyJ.addEventListener('click',()=>{
+        if(pass){
+            johnnyJ.style.color='white';
+            dadJ.style.color='black';
+            momJ.style.color='black';
+            barJ.style.color='black';
+            blondJ.style.color='black';
+            getJokes(johnnyJokes);
+        }
+    });
+
+function getJokes(type){
+    pass=false;
+    jokesNumbers=0;
+        desplayA.style.marginTop='60px';
+        desplayA.textContent='Loading...';
+        desplayQ.textContent='';
+        const apiData=awaitData('jokes', type);
+        apiData.then((el)=>{
+            desplayA.style.marginTop='15px';
+            pass=true;
+            const q=el[0][jokesNumbers];
+            const a=el[1][jokesNumbers];
+            desplayQ.textContent=q;
+            desplayA.textContent=a;
+                next.addEventListener('click',()=>{
+                    jokesNumbers++
+                    if(el[0].length===jokesNumbers){
+                        jokesNumbers=0;
+                    }
+                    const q=el[0][jokesNumbers];
+                        const a=el[1][jokesNumbers];
+                        desplayQ.textContent=q;
+                        desplayA.textContent=a;
+                })
+        });
+}
+
+</script>
+</html>
